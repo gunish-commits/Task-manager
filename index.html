@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow — Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">Task<span>Flow</span></div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-num" id="totalCount">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num" id="doneCount">0</div>
+        <div class="stat-label">Done</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num" id="pendingCount">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ADD TASK PANEL -->
+  <div class="add-panel">
+    <div class="add-row">
+      <input class="task-input" id="taskInput" type="text" placeholder="Add a new task... press Enter to add" maxlength="120" />
+    </div>
+    <div class="add-options">
+      <button class="priority-btn active-high" data-p="high" onclick="selectPriority('high')">
+        <span class="dot dot-high"></span> High
+      </button>
+      <button class="priority-btn" data-p="medium" onclick="selectPriority('medium')">
+        <span class="dot dot-med"></span> Medium
+      </button>
+      <button class="priority-btn" data-p="low" onclick="selectPriority('low')">
+        <span class="dot dot-low"></span> Low
+      </button>
+      <input class="due-input" type="date" id="dueInput" title="Due date" />
+      <input class="tag-input" id="tagInput" type="text" placeholder="# tag" maxlength="15" />
+      <div class="spacer"></div>
+      <button class="add-btn" onclick="addTask()">+ Add Task</button>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search tasks..." oninput="render()" />
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" data-f="all" onclick="setFilter('all')">All</button>
+    <button class="filter-btn" data-f="active" onclick="setFilter('active')">Active</button>
+    <button class="filter-btn" data-f="completed" onclick="setFilter('completed')">Completed</button>
+    <button class="filter-btn" data-f="high" onclick="setFilter('high')">🔴 High</button>
+    <button class="filter-btn" data-f="medium" onclick="setFilter('medium')">🟡 Medium</button>
+    <button class="filter-btn" data-f="low" onclick="setFilter('low')">🟢 Low</button>
+    <div class="sort-wrap">
+      <span class="sort-label">Sort</span>
+      <select class="sort-select" id="sortSelect" onchange="render()">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="priority">Priority</option>
+        <option value="due">Due Date</option>
+        <option value="alpha">A → Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ACTIVE TASK LIST -->
+  <div id="pendingSection">
+    <div class="section-label">Active Tasks</div>
+    <div class="task-list" id="taskList"></div>
+  </div>
+
+  <!-- COMPLETED TASK LIST -->
+  <div id="completedSection" style="display:none">
+    <div class="section-label">Completed</div>
+    <div class="task-list" id="completedList"></div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <span class="tasks-count" id="tasksCount">0 tasks</span>
+    <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+  </div>
+
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
